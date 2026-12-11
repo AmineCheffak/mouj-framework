@@ -15,7 +15,7 @@ MOUJ is an experimental PHP framework project (v1.0.0) featuring an attribute-ba
 
 ## Install with Composer
 
-Once the package is published on Packagist, install the MOUJ CLI globally:
+The package is available on Packagist. The current published branch is `dev-main`, so install the current development build with:
 
 ```bash
 composer global require mouj/framework
@@ -35,7 +35,7 @@ cd my-app
 mouj run dev
 ```
 
-> The Packagist publication step is still required before `composer global require mouj/framework` works without a custom repository configuration.
+> A stable version is not available yet. Once a versioned tag such as `v1.0.0` is published and imported by Packagist, users can install it with `composer global require mouj/framework`.
 
 ## Get the source and run locally
 
@@ -98,7 +98,7 @@ The `mouj` command must be available in your PATH. If you are testing directly f
 - [Logging](docs/logging.md) — log levels, terminal/file output, and configuration.
 - [Routing and Controllers](docs/routing.md) — controller discovery, route attributes, HTTP methods, and route parameters.
 - [Dependency Injection and Application Architecture](docs/architecture.md) — controllers, services, DI, and the current repository-layer status.
-- [Database and ORM](docs/orm.md) — database configuration, entities, schema modes, and CRUD methods.
+- [Database and ORM](docs/orm.md) — database configuration, entities, schema modes, and CRUD methods.\n- [Composer Installation](docs/installation.md) — global installation, PATH setup, CLI verification, dev versions, stable releases, and troubleshooting.
 
 ## Important notes
 
