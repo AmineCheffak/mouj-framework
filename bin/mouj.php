@@ -153,7 +153,9 @@ function createProject(string $name, string $frameworkRoot): void
             'description' => 'An application built with MOUJ Framework',
             'type' => 'project',
             'require' => [
-                'php' => '^8.2'
+                'php' => '^8.2',
+                'ext-pdo' => '*',
+                'ext-pdo_mysql' => '*'
             ],
             'autoload' => [
                 'psr-4' => [
