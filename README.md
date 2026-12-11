@@ -36,7 +36,19 @@ php bin/mouj.php new my-app
 cd my-app
 ```
 
-Configure the database and ORM settings in the generated `.env` file before starting the application. Then run:
+### Environment configuration
+
+The `.env` file is required when the application needs database and other environment configuration. The repository includes `.env.example` as a safe template, not as a replacement for the real runtime file.
+
+For a new application, copy the template and edit the database credentials:
+
+```bash
+cp .env.example .env
+```
+
+Set `MOUJ_DB_DATABASE`, `MOUJ_DB_USERNAME`, and `MOUJ_DB_PASSWORD` to match your local MySQL/MariaDB setup. Keep the real `.env` file private: it is ignored by Git and must never contain credentials committed to the repository.
+
+Then run:
 
 ```bash
 mouj run dev
