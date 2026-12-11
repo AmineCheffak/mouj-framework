@@ -23,31 +23,44 @@ try {
 
     if ($mode === 'none') {
         echo "[MOUJ ORM] Schema synchronization disabled.\n";
+        echo "[MOUJ] Bootstrap completed successfully.\n";
         exit(0);
     }
 
-    // Discover entities
+    // Models are optional: an application without entities can still boot.
+    $modelsDirectory = $root . '/app/Models';
+
+    if (!is_dir($modelsDirectory)) {
+        echo "[MOUJ ORM] Models directory not found; skipping ORM synchronization.\n";
+        echo "[MOUJ] Bootstrap completed successfully.\n";
+        exit(0);
+    }
+
     echo "[MOUJ ORM] Discovering entities...\n";
 
     $discovery = new EntityDiscovery();
 
     $entities = $discovery->discover(
-        $root . '/app/Models',
+        $modelsDirectory,
         'App\\Models'
     );
 
     echo "[MOUJ ORM] Found " . count($entities) . " entities.\n";
 
-    // Synchronize database
-    $schemaManager = new SchemaManager();
+    if (count($entities) === 0) {
+        echo "[MOUJ ORM] No entities found; skipping database synchronization.\n";
+    } else {
+        $schemaManager = new SchemaManager();
 
-    foreach ($entities as $entity) {
-        echo "[MOUJ ORM] Synchronizing {$entity}...\n";
+        foreach ($entities as $entity) {
+            echo "[MOUJ ORM] Synchronizing {$entity}...\n";
+        }
+
+        $schemaManager->syncAll($entities);
+
+        echo "[MOUJ ORM] Database synchronization completed.\n";
     }
 
-    $schemaManager->syncAll($entities);
-
-    echo "[MOUJ ORM] Database synchronization completed.\n";
     echo "[MOUJ] Bootstrap completed successfully.\n";
 
 } catch (Throwable $exception) {
