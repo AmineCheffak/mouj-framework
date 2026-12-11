@@ -1,9 +1,9 @@
 <?php
 
-namespace Core\\Database\\ORM;
+namespace Core\Database\ORM;
 
-use Core\\Database\\Connection;
-use Core\\Database\\Config;
+use Core\Database\Connection;
+use Core\Database\Config;
 
 class SchemaManager
 {
@@ -62,7 +62,7 @@ class SchemaManager
                 return;
 
             default:
-                throw new \\RuntimeException(
+                throw new \RuntimeException(
                     "Unknown ORM DDL mode: {$mode}"
                 );
         }
@@ -116,7 +116,7 @@ class SchemaManager
             }
 
             if ($column['auto_increment']) {
-                throw new \\RuntimeException(
+                throw new \RuntimeException(
                     "Adding auto-increment column `$name` to existing table `$table` requires a migration."
                 );
             }
@@ -159,7 +159,7 @@ class SchemaManager
         foreach ($metadata['columns'] as $name => $column) {
 
             if (!in_array($name, $existingColumns, true)) {
-                throw new \\RuntimeException(
+                throw new \RuntimeException(
                     "Column `$name` is missing from table `$table`."
                 );
             }
