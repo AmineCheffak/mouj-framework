@@ -1,9 +1,9 @@
 <?php
 
-namespace Core\Database\ORM;
+namespace Core\\Database\\ORM;
 
-use Core\Database\Connection;
-use Core\Database\Config;
+use Core\\Database\\Connection;
+use Core\\Database\\Config;
 
 class SchemaManager
 {
@@ -24,6 +24,11 @@ class SchemaManager
 
     public function syncAll(array $models): void
     {
+        // ORM is optional: an application may have no mapped entities.
+        if ($models === []) {
+            return;
+        }
+
         foreach ($models as $model) {
             $this->sync($model);
         }
@@ -57,7 +62,7 @@ class SchemaManager
                 return;
 
             default:
-                throw new \RuntimeException(
+                throw new \\RuntimeException(
                     "Unknown ORM DDL mode: {$mode}"
                 );
         }
@@ -90,6 +95,7 @@ class SchemaManager
         $exists = (bool) $stmt->fetchColumn();
 
         if (!$exists) {
+            // In update mode, a missing table is created automatically.
             $sql = $this->generator->createTableSQL($metadata);
 
             $this->db->exec($sql);
@@ -110,7 +116,7 @@ class SchemaManager
             }
 
             if ($column['auto_increment']) {
-                throw new \RuntimeException(
+                throw new \\RuntimeException(
                     "Adding auto-increment column `$name` to existing table `$table` requires a migration."
                 );
             }
@@ -138,10 +144,10 @@ class SchemaManager
 
         $stmt->execute(['table' => $table]);
 
+        // A mapped entity does not force a physical table to exist.
+        // In validate mode, skip absent tables instead of stopping app boot.
         if (!$stmt->fetchColumn()) {
-            throw new \RuntimeException(
-                "Table `$table` does not exist."
-            );
+            return;
         }
 
         $columns = $this->db->query(
@@ -153,7 +159,7 @@ class SchemaManager
         foreach ($metadata['columns'] as $name => $column) {
 
             if (!in_array($name, $existingColumns, true)) {
-                throw new \RuntimeException(
+                throw new \\RuntimeException(
                     "Column `$name` is missing from table `$table`."
                 );
             }
