@@ -11,10 +11,10 @@ class EntityDiscovery
 {
     public function discover(string $directory, string $namespace): array
     {
+        // Models are optional. An application without a Models directory
+        // simply has no entities to synchronize.
         if (!is_dir($directory)) {
-            throw new \RuntimeException(
-                "Entity directory not found: {$directory}"
-            );
+            return [];
         }
 
         $entities = [];
