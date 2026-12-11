@@ -1,8 +1,28 @@
 {
+    "name": "mouj/framework",
+    "description": "A lightweight PHP framework with an attribute-based router, dependency injection, ORM and CLI.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*"
+    },
     "autoload": {
         "psr-4": {
-            "Core\\": "core/",
-            "App\\": "app/"
+            "Core\\": "core/"
         }
-    }
+    },
+    "bin": [
+        "bin/mouj"
+    ],
+    "keywords": [
+        "php",
+        "framework",
+        "mvc",
+        "orm",
+        "router",
+        "dependency-injection",
+        "cli"
+    ]
 }
