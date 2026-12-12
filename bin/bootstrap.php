@@ -27,7 +27,7 @@ try {
 
     $compiledRoutes = $routeCache->loadOrCompile(
         $root . '/app/Controllers',
-        'App\\\\Controllers',
+        'App\\Controllers',
         new RouteScanner()
     );
 

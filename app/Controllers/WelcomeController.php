@@ -2,20 +2,20 @@
 
 namespace App\Controllers;
 
-use App\Services\welcomeService;
+use App\Services\WelcomeService;
 use Core\Server\Attributes\Controller;
 use Core\Server\Attributes\GET;
 use Core\Container\Attributes\DI;
 
 #[Controller]
-class welcomeController
+class WelcomeController
 {
     #[DI]
-    private welcomeService $welcome_service;
+    private WelcomeService $welcomeService;
 
     #[GET("/welcome")]
     public function getWelcome(): array
     {
-        return $this->welcome_service->getMessage();
+        return $this->welcomeService->getMessage();
     }
 }

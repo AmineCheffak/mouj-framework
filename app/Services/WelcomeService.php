@@ -5,7 +5,7 @@ namespace App\Services;
 use Core\Container\Attributes\Service;
 
 #[Service]
-class welcomeService
+class WelcomeService
 {
     public function getMessage(): array
     {
