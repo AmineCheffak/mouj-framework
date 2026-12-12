@@ -40,4 +40,10 @@ class Config
     {
         return self::$config[$key] ?? $default;
     }
+
+    public static function reset(): void
+    {
+        self::$config = [];
+        self::$loaded = false;
+    }
 }
