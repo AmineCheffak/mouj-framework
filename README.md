@@ -99,7 +99,8 @@ The `mouj` command must be available in your PATH. If you are testing directly f
 - [Logging](docs/logging.md) — log levels, terminal/file output, and configuration.
 - [Routing and Controllers](docs/routing.md) — controller discovery, route attributes, HTTP methods, and route parameters.
 - [Dependency Injection and Application Architecture](docs/architecture.md) — controllers, services, DI, and the current repository-layer status.
-- [Database and ORM](docs/orm.md) — database configuration, entities, schema modes, and CRUD methods.\n- [Composer Installation](docs/installation.md) — global installation, PATH setup, CLI verification, dev versions, stable releases, and troubleshooting.
+- [Database and ORM](docs/orm.md) — database configuration, entities, schema modes, and CRUD methods.
+- [Composer Installation](docs/installation.md) — global installation, PATH setup, CLI verification, dev versions, stable releases, and troubleshooting.
 
 ## Important notes
 
