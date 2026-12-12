@@ -18,7 +18,7 @@ MOUJ is an experimental PHP framework project (v1.0.0) featuring an attribute-ba
 The package is available on Packagist. The current published branch is `dev-main`, so install the current development build with:
 
 ```bash
-composer global require mouj/framework
+composer global require mouj/framework:dev-main
 ```
 
 Make sure Composer's global binary directory is in your `PATH`. You can check it with:
@@ -35,7 +35,7 @@ cd my-app
 mouj run dev
 ```
 
-> A stable version is not available yet. Once a versioned tag such as `v1.0.0` is published and imported by Packagist, users can install it with `composer global require mouj/framework`.
+> The command above explicitly installs the current development branch. When a stable release is published and imported by Packagist, use a stable version constraint instead.
 
 ## Get the source and run locally
 
@@ -95,10 +95,12 @@ The `mouj` command must be available in your PATH. If you are testing directly f
 
 ## Documentation
 
+- [Bootstrap lifecycle](docs/bootstrap.md) — how the CLI prepares an application, compiles routes, synchronizes ORM schemas, and starts HTTP request handling.
 - [Logging](docs/logging.md) — log levels, terminal/file output, and configuration.
 - [Routing and Controllers](docs/routing.md) — controller discovery, route attributes, HTTP methods, and route parameters.
 - [Dependency Injection and Application Architecture](docs/architecture.md) — controllers, services, DI, and the current repository-layer status.
-- [Database and ORM](docs/orm.md) — database configuration, entities, schema modes, and CRUD methods.\n- [Composer Installation](docs/installation.md) — global installation, PATH setup, CLI verification, dev versions, stable releases, and troubleshooting.
+- [Database and ORM](docs/orm.md) — database configuration, entities, schema modes, and CRUD methods.
+- [Composer Installation](docs/installation.md) — global installation, PATH setup, CLI verification, dev versions, stable releases, and troubleshooting.
 
 ## Important notes
 

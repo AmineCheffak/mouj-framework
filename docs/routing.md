@@ -7,10 +7,10 @@ MOUJ uses PHP attributes to declare routes on controller methods. At request tim
 ```php
 <?php
 
-namespace App\\Controllers;
+namespace App\Controllers;
 
-use Core\\Server\\Attributes\\Controller;
-use Core\\Server\\Attributes\\GET;
+use Core\Server\Attributes\Controller;
+use Core\Server\Attributes\GET;
 
 #[Controller]
 class WelcomeController
@@ -41,11 +41,11 @@ MOUJ currently provides these route attributes:
 Example:
 
 ```php
-use Core\\Server\\Attributes\\Controller;
-use Core\\Server\\Attributes\\GET;
-use Core\\Server\\Attributes\\POST;
-use Core\\Server\\Attributes\\PUT;
-use Core\\Server\\Attributes\\DELETE;
+use Core\Server\Attributes\Controller;
+use Core\Server\Attributes\GET;
+use Core\Server\Attributes\POST;
+use Core\Server\Attributes\PUT;
+use Core\Server\Attributes\DELETE;
 
 #[Controller]
 class ProductController
@@ -80,7 +80,7 @@ class ProductController
 
 `PUT` is an HTTP request method. `update` is simply a common name for the controller action or application operation.
 
-For example, `#[PUT('/products/{id})]` declares that the route accepts an HTTP PUT request. The method can be named `update()`, but MOUJ does not require that name.
+For example, `#[PUT('/products/{id}')]` declares that the route accepts an HTTP PUT request. The method can be named `update()`, but MOUJ does not require that name.
 
 MOUJ currently has no `PATCH` route attribute. Do not document PATCH as supported until it is implemented.
 

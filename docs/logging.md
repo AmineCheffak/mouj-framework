@@ -1,6 +1,6 @@
 # MOUJ Logging
 
-MOUJ provides a central logger in `Core\\Logging\\Logger`. It can write messages to the terminal, a log file, or both destinations.
+MOUJ provides a central logger in `Core\Logging\Logger`. It can write messages to the terminal, a log file, or both destinations.
 
 ## Log levels
 
@@ -59,7 +59,7 @@ SQL entries use the `[SQL]` level and include the SQL statement on the following
 ## Using the logger
 
 ```php
-use Core\\Logging\\Logger;
+use Core\Logging\Logger;
 
 Logger::debug('Controller discovered', ['controller' => 'HomeController']);
 Logger::info('User signed in', ['user_id' => 42]);
