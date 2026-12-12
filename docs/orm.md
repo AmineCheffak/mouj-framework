@@ -1,6 +1,6 @@
 # Database and MOUJ ORM
 
-MOUJ currently uses PDO with the MySQL driver and provides a small Active Record-style base class (`Core\\Database\\ITORM`) plus an attribute-based schema synchronizer.
+MOUJ currently uses PDO with the MySQL driver and provides a small Active Record-style base class (`Core\Database\ITORM`) plus an attribute-based schema synchronizer.
 
 ## Database configuration
 
@@ -27,13 +27,13 @@ A model is discovered for schema synchronization when it is a concrete class und
 ```php
 <?php
 
-namespace App\\Models;
+namespace App\Models;
 
-use Core\\Database\\ITORM;
-use Core\\Database\\Attributes\\Entity;
-use Core\\Database\\Attributes\\Id;
-use Core\\Database\\Attributes\\GeneratedValue;
-use Core\\Database\\Attributes\\Column;
+use Core\Database\ITORM;
+use Core\Database\Attributes\Entity;
+use Core\Database\Attributes\Id;
+use Core\Database\Attributes\GeneratedValue;
+use Core\Database\Attributes\Column;
 
 #[Entity(table: 'products')]
 class Product extends ITORM

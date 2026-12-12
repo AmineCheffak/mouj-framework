@@ -12,12 +12,12 @@ A MOUJ application can separate HTTP handling from business logic and data acces
 A controller must use `#[Controller]` so the route scanner can discover it.
 
 ```php
-namespace App\\Controllers;
+namespace App\Controllers;
 
-use App\\Services\\WelcomeService;
-use Core\\Container\\Attributes\\DI;
-use Core\\Server\\Attributes\\Controller;
-use Core\\Server\\Attributes\\GET;
+use App\Services\WelcomeService;
+use Core\Container\Attributes\DI;
+use Core\Server\Attributes\Controller;
+use Core\Server\Attributes\GET;
 
 #[Controller]
 class WelcomeController
@@ -40,9 +40,9 @@ The route scanner registers the route. The router asks the DI container for the 
 A service is a class marked with `#[Service]`. The container scans `app/Services` and registers classes with this attribute.
 
 ```php
-namespace App\\Services;
+namespace App\Services;
 
-use Core\\Container\\Attributes\\Service;
+use Core\Container\Attributes\Service;
 
 #[Service]
 class WelcomeService
@@ -98,7 +98,7 @@ The property type must be a class type. Built-in types such as `string` and `int
 
 The repository pattern is a useful way to keep SQL/data-access code separate from business logic. However, **this version of MOUJ does not include a dedicated Repository attribute, repository scanner, or built-in repository base class**.
 
-The current database base class is `Core\\Database\\ITORM`. It provides basic table operations. An application can wrap those operations in its own repository class and inject that repository into a service. For example, an application-specific repository can be marked with `#[Service]` if it should be a singleton.
+The current database base class is `Core\Database\ITORM`. It provides basic table operations. An application can wrap those operations in its own repository class and inject that repository into a service. For example, an application-specific repository can be marked with `#[Service]` if it should be a singleton.
 
 Keep in mind that `ITORM` is currently a basic Active Record-style data-access base, not a full repository implementation.
 
