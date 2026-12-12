@@ -14,6 +14,21 @@ class Router
         private Container $container
     ) {}
 
+    /**
+     * Load precompiled routes.
+     */
+    public function setRoutes(array $routes): void
+    {
+        $this->routes = $routes;
+
+        Logger::debug('Compiled routes loaded', [
+            'count' => count($routes)
+        ]);
+    }
+
+    /**
+     * Register a route manually.
+     */
     public function add(
         string $method,
         string $path,
@@ -23,18 +38,15 @@ class Router
         $this->routes[] = [
             'method' => strtoupper($method),
             'path' => $path,
+            'pattern' => $this->compilePattern($path),
             'controller' => $controller,
             'action' => $action
         ];
-
-        Logger::debug('Route registered', [
-            'method' => strtoupper($method),
-            'path' => $path,
-            'controller' => $controller,
-            'action' => $action
-        ]);
     }
 
+    /**
+     * Dispatch the current HTTP request.
+     */
     public function dispatch(): void
     {
         $startTime = microtime(true);
@@ -50,31 +62,15 @@ class Router
 
         try {
             foreach ($this->routes as $route) {
-
                 if ($route['method'] !== $method) {
                     continue;
                 }
 
-                $segments = $route['path'] === '/'
-                    ? []
-                    : explode('/', trim($route['path'], '/'));
-
-                $parts = [];
-
-                foreach ($segments as $segment) {
-                    if (preg_match(
-                        '/^\{([a-zA-Z_][a-zA-Z0-9_]*)\}$/',
-                        $segment
-                    )) {
-                        $parts[] = '([^/]+)';
-                    } else {
-                        $parts[] = preg_quote($segment, '#');
-                    }
-                }
-
-                $pattern = '#^/' . implode('/', $parts) . '/?$#';
-
-                if (!preg_match($pattern, $uri, $matches)) {
+                if (!preg_match(
+                    $route['pattern'],
+                    $uri,
+                    $matches
+                )) {
                     continue;
                 }
 
@@ -85,7 +81,6 @@ class Router
                     'action' => $route['action']
                 ]);
 
-                // Resolve Controller through ASTRIX Container.
                 $controller = $this->container->get(
                     $route['controller']
                 );
@@ -108,7 +103,6 @@ class Router
             echo '404 - Route Not Found';
 
         } catch (Throwable $exception) {
-
             $statusCode = 500;
             http_response_code($statusCode);
 
@@ -122,7 +116,6 @@ class Router
             echo '500 - Internal Server Error';
 
         } finally {
-
             $duration = round(
                 (microtime(true) - $startTime) * 1000,
                 2
@@ -136,6 +129,31 @@ class Router
                 'ip' => $_SERVER['REMOTE_ADDR'] ?? 'unknown'
             ]);
         }
+    }
+
+    /**
+     * Compile route path into a regular expression.
+     */
+    private function compilePattern(string $path): string
+    {
+        $segments = $path === '/'
+            ? []
+            : explode('/', trim($path, '/'));
+
+        $parts = [];
+
+        foreach ($segments as $segment) {
+            if (preg_match(
+                '/^\{([a-zA-Z_][a-zA-Z0-9_]*)\}$/',
+                $segment
+            )) {
+                $parts[] = '([^/]+)';
+            } else {
+                $parts[] = preg_quote($segment, '#');
+            }
+        }
+
+        return '#^/' . implode('/', $parts) . '/?$#';
     }
 
     private function respond(mixed $result): void

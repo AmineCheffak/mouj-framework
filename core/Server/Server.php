@@ -5,6 +5,7 @@ namespace Core\Server;
 use Core\Container\Container;
 use Core\Logging\Logger;
 use Core\Server\Routing\Router;
+use Core\Server\Routing\RouteCache;
 use Core\Server\Routing\RouteScanner;
 use Throwable;
 
@@ -35,17 +36,28 @@ class Server
                 'App\\Services'
             );
 
-            Logger::info('Service discovery completed');
+            Logger::debug('Service discovery completed');
 
-            // Discover controllers and register routes.
-            $scanner = new RouteScanner($this->router);
-
-            $scanner->scan(
-                $root . '/app/Controllers',
-                'App\\Controllers'
+            // Load compiled routes from cache.
+            $routeCache = new RouteCache(
+                $root . '/storage/cache/routes.json'
             );
 
-            Logger::info('Route scanning completed');
+            $routes = $routeCache->loadOrCompile(
+                $root . '/app/Controllers',
+                'App\\Controllers',
+                new RouteScanner()
+            );
+
+            $this->router->setRoutes($routes);
+
+            // Log route cache status.
+            Logger::debug(
+                $routeCache->wasCacheHit()
+                    ? 'Route cache HIT'
+                    : 'Route cache MISS - rebuilt',
+                ['count' => count($routes)]
+            );
 
             // Dispatch HTTP request.
             $this->router->dispatch();

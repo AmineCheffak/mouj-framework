@@ -7,6 +7,7 @@ use Core\Server\Attributes\Route as RouteAttribute;
 
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
+use FilesystemIterator;
 use ReflectionClass;
 use ReflectionAttribute;
 use RuntimeException;
@@ -14,28 +15,28 @@ use Throwable;
 
 class RouteScanner
 {
-    public function __construct(
-        private Router $router
-    ) {}
-
-    public function scan(string $directory, string $namespace): void
-    {
+    public function scan(
+        string $directory,
+        string $namespace
+    ): array {
         if (!is_dir($directory)) {
-            throw new RuntimeException(
-                "Controllers directory not found: " . $directory
-            );
+            return [];
         }
+
+        $routes = [];
 
         $files = new RecursiveIteratorIterator(
             new RecursiveDirectoryIterator(
                 $directory,
-                RecursiveDirectoryIterator::SKIP_DOTS
+                FilesystemIterator::SKIP_DOTS
             )
         );
 
         foreach ($files as $file) {
-
-            if (!$file->isFile() || $file->getExtension() !== 'php') {
+            if (
+                !$file->isFile() ||
+                $file->getExtension() !== 'php'
+            ) {
                 continue;
             }
 
@@ -62,17 +63,18 @@ class RouteScanner
                     Controller::class
                 );
 
-                if (empty($controllerAttributes)) {
-                    continue;
-                }
-
-                if (!$reflection->isInstantiable()) {
+                if (
+                    empty($controllerAttributes) ||
+                    !$reflection->isInstantiable()
+                ) {
                     continue;
                 }
 
                 foreach ($reflection->getMethods() as $method) {
-
-                    if (!$method->isPublic() || $method->isStatic()) {
+                    if (
+                        !$method->isPublic() ||
+                        $method->isStatic()
+                    ) {
                         continue;
                     }
 
@@ -82,7 +84,6 @@ class RouteScanner
                     );
 
                     foreach ($attributes as $attribute) {
-
                         $route = $attribute->newInstance();
 
                         $httpMethod = strtoupper(
@@ -91,23 +92,51 @@ class RouteScanner
                             ))->getShortName()
                         );
 
-                        $this->router->add(
-                            $httpMethod,
-                            $route->path,
-                            $className,
-                            $method->getName()
-                        );
+                        $routes[] = [
+                            'method' => $httpMethod,
+                            'path' => $route->path,
+                            'pattern' => $this->compilePattern($route->path),
+                            'controller' => $className,
+                            'action' => $method->getName()
+                        ];
                     }
                 }
 
             } catch (Throwable $exception) {
                 throw new RuntimeException(
-                    "Failed to scan Controller: " . $className .
-                    " | " . $exception->getMessage(),
+                    "Failed to scan Controller: {$className} | " .
+                    $exception->getMessage(),
                     0,
                     $exception
                 );
             }
         }
+
+        return $routes;
+    }
+
+    /**
+     * Compile route path into a regular expression.
+     */
+    private function compilePattern(string $path): string
+    {
+        $segments = $path === '/'
+            ? []
+            : explode('/', trim($path, '/'));
+
+        $parts = [];
+
+        foreach ($segments as $segment) {
+            if (preg_match(
+                '/^\{([a-zA-Z_][a-zA-Z0-9_]*)\}$/',
+                $segment
+            )) {
+                $parts[] = '([^/]+)';
+            } else {
+                $parts[] = preg_quote($segment, '#');
+            }
+        }
+
+        return '#^/' . implode('/', $parts) . '/?$#';
     }
 }

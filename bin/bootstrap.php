@@ -5,6 +5,8 @@ require_once dirname(__DIR__) . '/vendor/autoload.php';
 use Core\Database\Config;
 use Core\Database\ORM\EntityDiscovery;
 use Core\Database\ORM\SchemaManager;
+use Core\Server\Routing\RouteCache;
+use Core\Server\Routing\RouteScanner;
 
 $root = dirname(__DIR__);
 
@@ -15,6 +17,27 @@ try {
     Config::load($root . '/.env');
 
     echo "[MOUJ] Environment loaded.\n";
+
+    // Compile routes before starting the HTTP server.
+    echo "[MOUJ Router] Compiling routes...\\n";
+
+    $routeCache = new RouteCache(
+        $root . '/storage/cache/routes.json'
+    );
+
+    $compiledRoutes = $routeCache->loadOrCompile(
+        $root . '/app/Controllers',
+        'App\\\\Controllers',
+        new RouteScanner()
+    );
+
+    $cacheStatus = $routeCache->wasCacheHit()
+        ? 'CACHE HIT'
+        : 'CACHE MISS - REBUILT';
+
+    echo "[MOUJ Router] {$cacheStatus} | "
+        . count($compiledRoutes) . " routes ready.\\n";
+
 
     $mode = Config::get(
         'MOUJ_ORM_DDL_AUTO',

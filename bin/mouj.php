@@ -146,6 +146,7 @@ function createProject(string $name, string $frameworkRoot): void
 
         // Create storage directories.
         mkdir($target . '/storage/logs', 0775, true);
+        mkdir($target . '/storage/cache', 0775, true);
 
         // Create Composer configuration.
         $composer = [
