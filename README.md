@@ -96,6 +96,7 @@ The `mouj` command must be available in your PATH. If you are testing directly f
 ## Documentation
 
 - [Design Philosophy](docs/design-philosophy.md) — MOUJ's simplicity-first principles, layer responsibilities, and native PHP vs. MOUJ examples.
+- [Architecture Diagrams](docs/architecture-diagrams.md) — visual maps of the framework layers, HTTP lifecycle, routing, DI, ORM, logging, and native PHP vs. MOUJ.
 - [Bootstrap lifecycle](docs/bootstrap.md) — how the CLI prepares an application, compiles routes, synchronizes ORM schemas, and starts HTTP request handling.
 - [Logging](docs/logging.md) — log levels, terminal/file output, and configuration.
 - [Routing and Controllers](docs/routing.md) — controller discovery, route attributes, HTTP methods, and route parameters.
